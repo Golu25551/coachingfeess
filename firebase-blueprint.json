@@ -1,0 +1,176 @@
+{
+  "entities": {
+    "InstituteSettings": {
+      "title": "InstituteSettings",
+      "description": "Coaching institute profile and receipt header settings scoped per owner.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Firebase Auth UID of the institute owner." },
+        "instituteName": { "type": "string", "description": "Coaching institute display name." },
+        "ownerName": { "type": "string", "description": "Owner or principal name." },
+        "phone": { "type": "string", "description": "Institute contact phone number." },
+        "address": { "type": "string", "description": "Institute street address shown on PDF receipts." },
+        "currencySymbol": { "type": "string", "description": "Currency symbol such as INR rupee sign." },
+        "defaultDueDay": { "type": "integer", "description": "Default monthly fee due day (1-28)." },
+        "receiptPrefix": { "type": "string", "description": "Prefix for generated fee receipt numbers." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["ownerId", "instituteName", "defaultDueDay", "receiptPrefix", "createdAt", "updatedAt"]
+    },
+    "Batch": {
+      "title": "Batch",
+      "description": "Coaching batch with timing, subject, and default fee plan.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "subject": { "type": "string" },
+        "scheduleDays": { "type": "string" },
+        "timing": { "type": "string" },
+        "monthlyFee": { "type": "integer" },
+        "feePlanType": { "type": "string", "enum": ["MONTHLY", "ONE_TIME", "INSTALLMENT"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["ownerId", "name", "monthlyFee", "feePlanType", "active", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Enrolled student profile, parent contact, batch mapping, and fee terms.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "rollNumber": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "parentName": { "type": "string" },
+        "parentPhone": { "type": "string" },
+        "batchId": { "type": "string" },
+        "batchName": { "type": "string" },
+        "monthlyFee": { "type": "integer" },
+        "discount": { "type": "integer" },
+        "feePlanType": { "type": "string", "enum": ["MONTHLY", "ONE_TIME", "INSTALLMENT"] },
+        "dueDay": { "type": "integer" },
+        "admissionDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "INACTIVE"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["ownerId", "name", "batchId", "batchName", "monthlyFee", "discount", "feePlanType", "dueDay", "admissionDate", "status", "createdAt", "updatedAt"]
+    },
+    "FeePayment": {
+      "title": "FeePayment",
+      "description": "Student fee payment log and receipt record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "batchId": { "type": "string" },
+        "batchName": { "type": "string" },
+        "billingMonth": { "type": "string" },
+        "amountDue": { "type": "integer" },
+        "discount": { "type": "integer" },
+        "amountPaid": { "type": "integer" },
+        "paymentMode": { "type": "string", "enum": ["CASH", "UPI", "BANK", "CARD"] },
+        "status": { "type": "string", "enum": ["PAID", "PARTIAL", "PENDING"] },
+        "receiptNumber": { "type": "string" },
+        "paidDate": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["ownerId", "studentId", "studentName", "batchId", "batchName", "billingMonth", "amountDue", "discount", "amountPaid", "paymentMode", "status", "receiptNumber", "paidDate", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily attendance sheet for a specific batch and date.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "batchId": { "type": "string" },
+        "batchName": { "type": "string" },
+        "date": { "type": "string" },
+        "presentIds": { "type": "array" },
+        "absentIds": { "type": "array" },
+        "lateIds": { "type": "array" },
+        "presentCount": { "type": "integer" },
+        "absentCount": { "type": "integer" },
+        "lateCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["ownerId", "batchId", "batchName", "date", "presentIds", "absentIds", "lateIds", "presentCount", "absentCount", "lateCount", "createdAt", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Institute petty cash or operational expense ledger item.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["RENT", "SALARY", "ELECTRICITY", "MATERIALS", "MARKETING", "OTHER"] },
+        "amount": { "type": "integer" },
+        "date": { "type": "string" },
+        "paymentMode": { "type": "string", "enum": ["CASH", "UPI", "BANK", "CARD"] },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["ownerId", "title", "category", "amount", "date", "paymentMode", "createdAt", "updatedAt"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Prospective student admission lead and follow-up record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "phone": { "type": "string" },
+        "parentPhone": { "type": "string" },
+        "interestedBatch": { "type": "string" },
+        "source": { "type": "string", "enum": ["WALK_IN", "REFERRAL", "WHATSAPP", "CALL", "SOCIAL"] },
+        "status": { "type": "string", "enum": ["NEW", "FOLLOW_UP", "CONVERTED", "CLOSED"] },
+        "followUpDate": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["ownerId", "studentName", "source", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/InstituteSettings" },
+      "description": "Institute profile and receipt settings for the owner."
+    },
+    "/users/{userId}/batches/{batchId}": {
+      "schema": { "$ref": "#/entities/Batch" },
+      "description": "Coaching batches managed by the owner."
+    },
+    "/users/{userId}/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Enrolled students managed by the owner."
+    },
+    "/users/{userId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/FeePayment" },
+      "description": "Fee payments and receipts logged by the owner."
+    },
+    "/users/{userId}/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily attendance records keyed by batchId and date."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Institute expense entries logged by the owner."
+    },
+    "/users/{userId}/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Admission inquiries and follow-up leads managed by the owner."
+    }
+  }
+}

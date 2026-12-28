@@ -1,0 +1,6 @@
+{
+  "name": "ClassDesk",
+  "description": "Coaching management app to track student admissions, batches, monthly fees, pending dues, PDF receipts, expenses, inquiries, and daily attendance with free cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
